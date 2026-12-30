@@ -1,0 +1,720 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CYBER COMMAND — Email Threat Intelligence</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#40000c",
+            "error": "#ffb4ab",
+            "surface-container-low": "#171b27",
+            "on-primary-container": "#5b0015",
+            "secondary-container": "#03b5d3",
+            "tertiary-fixed-dim": "#4edea3",
+            "primary-fixed": "#ffdada",
+            "on-tertiary-fixed-variant": "#005236",
+            "inverse-surface": "#dee2f2",
+            "on-primary-fixed-variant": "#920028",
+            "surface": "#0e131e",
+            "surface-tint": "#ffb3b6",
+            "on-error": "#690005",
+            "outline": "#ac8889",
+            "on-secondary-fixed": "#001f26",
+            "tertiary": "#4edea3",
+            "on-tertiary-container": "#00311f",
+            "surface-container-highest": "#303541",
+            "surface-container": "#1b202b",
+            "background": "#0e131e",
+            "on-primary": "#68001a",
+            "on-surface-variant": "#e6bdbe",
+            "primary-fixed-dim": "#ffb3b6",
+            "surface-container-lowest": "#090e19",
+            "on-error-container": "#ffdad6",
+            "surface-variant": "#303541",
+            "on-secondary-container": "#00424e",
+            "tertiary-container": "#00a572",
+            "on-tertiary": "#003824",
+            "primary": "#ffb3b6",
+            "surface-container-high": "#252a36",
+            "secondary-fixed": "#acedff",
+            "inverse-on-surface": "#2b303c",
+            "secondary": "#4cd7f6",
+            "outline-variant": "#5c3f40",
+            "primary-container": "#ff5168",
+            "on-tertiary-fixed": "#002113",
+            "on-secondary": "#003640",
+            "error-container": "#93000a",
+            "secondary-fixed-dim": "#4cd7f6",
+            "tertiary-fixed": "#6ffbbe",
+            "on-background": "#dee2f2",
+            "on-secondary-fixed-variant": "#004e5c",
+            "inverse-primary": "#be0037",
+            "surface-bright": "#343945",
+            "surface-dim": "#0e131e",
+            "on-surface": "#dee2f2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "gutter-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-2xl": "3rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-xl": ["Inter"],
+            "body-md": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-caps": ["JetBrains Mono"],
+            "code-sm": ["JetBrains Mono"],
+            "code-lg": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "headline-sm": ["16px", {"lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "code-md": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+            "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+            "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-caps": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+            "code-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+            "code-lg": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Subtle custom tactical scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090e19; }
+    ::-webkit-scrollbar-thumb { background: #252a36; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: #303541; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-[1024px] flex overflow-x-hidden selection:bg-primary-container selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- ================= SIDEBAR NAVIGATION ================= -->
+<aside class="w-64 h-[1024px] docked left-0 top-0 sticky z-50 flex flex-col justify-between bg-surface-container-lowest border-r border-outline-variant/30 p-4 shrink-0 select-none shadow-2xl" data-stitch-vh="h-[1024px]===h-screen">
+<div class="flex flex-col gap-6">
+<!-- Brand Crest & Header -->
+<div class="flex items-center gap-3 px-2 py-1">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/40 shadow-inner">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">shield_with_house</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-wider">CYBER COMMAND</span>
+<span class="font-label-caps text-label-caps text-secondary font-bold tracking-widest">EMAIL THREAT INTELLIGENCE</span>
+</div>
+</div>
+<!-- Navigation Items (EXACTLY 5) -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1.5">
+<!-- 1. Dashboard -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/40 font-body-md text-body-md transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-base">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- 2. Email Analysis (ACTIVE) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT bg-primary-container/15 text-primary border-l-2 border-primary font-body-md text-body-md transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">mark_email_unread</span>
+<span class="font-medium">Email Analysis</span>
+<span class="ml-auto w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</a>
+<!-- 3. Threat History -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/40 font-body-md text-body-md transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-base">history_toggle_off</span>
+<span>Threat History</span>
+</a>
+<!-- 4. Reports -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/40 font-body-md text-body-md transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-base">assessment</span>
+<span>Reports</span>
+</a>
+<!-- 5. Settings -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/40 font-body-md text-body-md transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-base">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer / Status -->
+<div class="flex flex-col gap-3 pt-4 border-t border-outline-variant/30">
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/20 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-secondary font-semibold">SOC ENGINE STATUS</span>
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+</div>
+<p class="font-code-sm text-code-sm text-on-surface-variant">BERT-NLP 0x4F88 • ACTIVE</p>
+</div>
+<div class="px-2 py-1 flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
+<span>STATUS:</span>
+<span class="text-secondary font-medium tracking-wide">DEMO ENVIRONMENT // SIH-2026</span>
+</div>
+</div>
+</aside>
+<!-- ================= MAIN CONTENT AREA ================= -->
+<div class="flex-1 flex flex-col min-w-0 bg-surface">
+<!-- Top Bar Command Strip -->
+<header class="h-16 px-8 bg-surface-container-low border-b border-outline-variant/30 flex items-center justify-between sticky top-0 z-40 backdrop-blur-md">
+<!-- Search Input -->
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-base">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-DEFAULT pl-9 pr-4 py-1.5 font-code-md text-code-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-secondary focus:ring-0 transition-colors" placeholder="Search email, IOC, or subject..." type="text">
+</div>
+<!-- Right Top Actions & Badges -->
+<div class="flex items-center gap-4">
+<!-- Hackathon Demo Mode Badge -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-DEFAULT bg-surface-container border border-secondary/30">
+<span class="material-symbols-outlined text-secondary text-sm">science</span>
+<span class="font-code-sm text-code-sm text-secondary font-semibold tracking-wide">DEMO MODE: Simulated Evaluation Data</span>
+</div>
+<!-- PDF Export Button -->
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-DEFAULT bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-on-surface hover:text-white font-body-sm text-body-sm transition-colors duration-150 active:scale-98">
+<span class="material-symbols-outlined text-base text-secondary">picture_as_pdf</span>
+<span>Download Full Report (PDF)</span>
+</button>
+<!-- Divider -->
+<div class="h-5 w-px bg-outline-variant/30"></div>
+<!-- Operator User Node -->
+<div class="flex items-center gap-2.5 pl-1">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 border border-primary/40 flex items-center justify-center font-code-sm text-primary font-bold">
+            SIH
+          </div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold leading-tight">Hunter 01</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">ALPHA TACTICAL</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace Container -->
+<main class="flex-1 p-8 overflow-y-auto space-y-6">
+<!-- ================= SCREEN HEADER & WORKFLOW PROGRESS ================= -->
+<section class="bg-surface-container-low rounded-lg p-6 border border-outline-variant/30 flex flex-col gap-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">Email Threat Analysis &amp; Investigation Workspace</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">End-to-end evaluation pipeline: Ingest → Detect → Explain → Recommend</p>
+</div>
+<div class="flex items-center gap-2 self-start md:self-auto">
+<span class="px-2.5 py-1 rounded bg-primary-container/10 border border-primary-container/30 text-primary font-label-caps text-label-caps font-bold">MITRE T1566.001</span>
+<span class="px-2.5 py-1 rounded bg-secondary/10 border border-secondary/30 text-secondary font-label-caps text-label-caps font-bold">SIH-STAGE-DEMO</span>
+</div>
+</div>
+<!-- 4-Step Progress Tracker -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+<!-- Step 1 -->
+<div class="flex items-center gap-3 p-3 rounded bg-surface-container border border-outline-variant/30">
+<div class="w-7 h-7 rounded-full bg-secondary/20 border border-secondary text-secondary flex items-center justify-center font-code-sm font-bold text-xs shrink-0">
+              1
+            </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-caps text-label-caps text-on-surface-variant">PHASE 01</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Step 1: Input Email</span>
+</div>
+<span class="material-symbols-outlined text-tertiary ml-auto text-base">check_circle</span>
+</div>
+<!-- Step 2 -->
+<div class="flex items-center gap-3 p-3 rounded bg-surface-container border border-primary/40 shadow-[0_0_12px_rgba(255,49,88,0.12)]">
+<div class="w-7 h-7 rounded-full bg-primary-container text-white flex items-center justify-center font-code-sm font-bold text-xs shrink-0">
+              2
+            </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-caps text-label-caps text-primary">PHASE 02 • ACTIVE</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface truncate">Step 2: Threat Assessment</span>
+</div>
+<span class="material-symbols-outlined text-primary ml-auto text-base">bolt</span>
+</div>
+<!-- Step 3 -->
+<div class="flex items-center gap-3 p-3 rounded bg-surface-container border border-outline-variant/30">
+<div class="w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant flex items-center justify-center font-code-sm font-bold text-xs shrink-0">
+              3
+            </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-caps text-label-caps text-on-surface-variant">PHASE 03</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Step 3: Risk Indicators</span>
+</div>
+<span class="material-symbols-outlined text-secondary ml-auto text-base">fact_check</span>
+</div>
+<!-- Step 4 -->
+<div class="flex items-center gap-3 p-3 rounded bg-surface-container border border-outline-variant/30">
+<div class="w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant flex items-center justify-center font-code-sm font-bold text-xs shrink-0">
+              4
+            </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-caps text-label-caps text-on-surface-variant">PHASE 04</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Step 4: Action &amp; Report</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant ml-auto text-base">assignment_turned_in</span>
+</div>
+</div>
+</section>
+<!-- ================= TWO-COLUMN HERO STAGE ================= -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- STEP 1: INGESTION CARD (5 cols) -->
+<section class="lg:col-span-5 bg-surface-container-low rounded-lg border border-outline-variant/30 p-5 flex flex-col justify-between">
+<div class="space-y-4">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">input</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Step 1: Upload or Input Email</h2>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant/20">RFC 5322</span>
+</div>
+<!-- Ingestion Tabs -->
+<div class="flex border-b border-outline-variant/30 gap-1 text-sm font-medium">
+<button class="px-3 py-2 text-secondary border-b-2 border-secondary font-body-sm text-body-sm font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">upload_file</span>
+<span>Upload .EML</span>
+</button>
+<button class="px-3 py-2 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">content_paste</span>
+<span>Paste Raw</span>
+</button>
+<button class="px-3 py-2 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">edit_note</span>
+<span>Manual Input</span>
+</button>
+</div>
+<!-- Drag & Drop Zone -->
+<div class="border-2 border-dashed border-outline-variant/40 hover:border-secondary/60 rounded-lg p-6 flex flex-col items-center justify-center text-center bg-surface-container-lowest/60 transition-colors duration-150 cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant group-hover:text-secondary group-hover:bg-secondary/10 transition-colors mb-3">
+<span class="material-symbols-outlined text-2xl">drive_folder_upload</span>
+</div>
+<p class="font-body-md text-body-md font-medium text-on-surface">Drop .eml or .msg here or Browse Files</p>
+<p class="font-code-sm text-code-sm text-on-surface-variant mt-1.5">Maximum file payload 25MB • Automated parsing</p>
+<div class="mt-4 flex flex-wrap gap-2 justify-center">
+<span class="font-code-sm text-code-sm px-2.5 py-1 rounded bg-surface-container text-secondary border border-outline-variant/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">attach_file</span> credential_phish.eml
+                </span>
+<span class="font-code-sm text-code-sm px-2.5 py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">attach_file</span> invoice_spoof.eml
+                </span>
+</div>
+</div>
+<!-- Active Payload Ingest Status -->
+<div class="p-3 bg-surface-container rounded border border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-base">outgoing_mail</span>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-on-surface font-medium">loaded_payload: urgency_update_0x82.eml</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">32.4 KB • Multi-part MIME parsed</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-tertiary font-code-sm text-code-sm border border-tertiary/20">READY</span>
+</div>
+</div>
+<!-- CTAs -->
+<div class="pt-5 mt-4 border-t border-outline-variant/30 flex flex-col sm:flex-row gap-3">
+<button class="flex-1 px-4 py-2.5 rounded-DEFAULT bg-primary-container hover:bg-primary-container/90 text-white font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-[0_0_14px_rgba(255,49,88,0.35)] transition-all duration-150 active:scale-98">
+<span class="material-symbols-outlined text-lg">bolt</span>
+<span>Analyze Email</span>
+</button>
+<button class="px-4 py-2.5 rounded-DEFAULT bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-on-surface hover:text-white font-body-sm text-body-sm flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-base text-secondary">play_circle</span>
+<span>Load Hackathon Demo Sample</span>
+</button>
+</div>
+</section>
+<!-- STEP 2: THREAT ASSESSMENT VERDICT CARD (7 cols) -->
+<section class="lg:col-span-7 bg-surface-container-low rounded-lg border border-primary-container/40 p-6 shadow-[0_0_24px_rgba(255,49,88,0.12)] flex flex-col justify-between">
+<div class="space-y-5">
+<!-- Header bar with Title & Live badge -->
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">gpp_maybe</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Step 2: Threat Assessment Verdict</h2>
+</div>
+<span class="px-2.5 py-1 rounded bg-primary-container/20 border border-primary-container text-primary font-code-sm text-code-sm font-bold tracking-wide uppercase">
+                HIGH RISK THREAT
+              </span>
+</div>
+<!-- Score & Classification Banner -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-surface-container-lowest/80 p-5 rounded-lg border border-outline-variant/30">
+<!-- Radial / Score Badge (4 cols) -->
+<div class="md:col-span-4 flex flex-col items-center justify-center p-3 text-center border-b md:border-b-0 md:border-r border-outline-variant/30">
+<div class="relative w-28 h-28 flex items-center justify-center">
+<!-- Circular SVG Gauge -->
+<svg class="w-full h-full -rotate-90 transform" viewBox="0 0 36 36">
+<path class="text-surface-container-highest stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3.5"></path>
+<path class="text-primary-container stroke-current stroke-round" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="92, 100" stroke-width="3.5"></path>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline-xl text-headline-xl font-bold text-primary-container leading-none">92</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant font-medium">/ 100</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-primary font-bold mt-2">SEVERITY: CRITICAL</span>
+</div>
+<!-- Classification & Model Telemetry (8 cols) -->
+<div class="md:col-span-8 flex flex-col gap-2.5">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">PRIMARY CLASSIFICATION:</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white font-bold tracking-tight">Phishing &amp; Credential Harvester</h3>
+<div class="flex flex-wrap items-center gap-2 mt-1">
+<span class="font-code-sm text-code-sm px-2.5 py-1 rounded bg-secondary/10 border border-secondary/30 text-secondary font-medium">
+                    Confidence: 94.6% (BERT-NLP Threat Classifier v2)
+                  </span>
+<span class="font-code-sm text-code-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant/30">
+                    Inference: 142ms
+                  </span>
+</div>
+<!-- Plain English Summary -->
+<div class="mt-2 p-3 bg-surface-container-high/60 rounded border-l-2 border-primary-container text-on-surface">
+<p class="font-body-md text-body-md leading-relaxed">
+<strong class="text-white font-semibold">Plain English Summary:</strong> This email mimics an official IT Security notice to induce urgent credential submission via an unverified third-party spoof domain.
+                  </p>
+</div>
+</div>
+</div>
+<!-- Mini Telemetry Strip -->
+<div class="grid grid-cols-3 gap-3">
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant/20 flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SENDER ANOMALY</span>
+<span class="font-code-md text-code-md text-primary font-bold mt-0.5">Homoglyph Spoof</span>
+</div>
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant/20 flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">LINK SAFETY</span>
+<span class="font-code-md text-code-md text-primary font-bold mt-0.5">Known Malicious Kit</span>
+</div>
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant/20 flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">PAYLOAD BINARY</span>
+<span class="font-code-md text-code-md text-tertiary font-bold mt-0.5">No Executable (Clean)</span>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between text-xs text-on-surface-variant">
+<span class="font-code-sm text-code-sm">Evaluation Hash: 8b1a9...fe09</span>
+<span class="font-label-caps text-label-caps text-secondary">MITRE ATT&amp;CK: Spearphishing Link (T1566.002)</span>
+</div>
+</section>
+</div>
+<!-- ================= STEP 3: THREAT INDICATORS (2x2 GRID) ================= -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">fact_check</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Step 3: Risk Indicators &amp; Deep Evidence</h2>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">4 Vector Dimensions Evaluated</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Card A: Suspicious Sender & Domain -->
+<div class="bg-surface-container-low rounded-lg p-5 border border-outline-variant/30 hover:border-primary/50 transition-colors flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person_cancel</span>
+<h3 class="font-headline-sm text-headline-sm text-white font-semibold">Suspicious Sender &amp; Domain</h3>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary font-bold">
+                  HIGH SEVERITY
+                </span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant/20 font-code-sm text-code-sm text-on-surface space-y-1">
+<div class="text-on-surface-variant">Display Name: <span class="text-on-surface">IT Help Desk Admin</span></div>
+<div class="text-on-surface-variant">Address: <span class="text-primary font-bold">security-update@micros0ft-corp.cc</span></div>
+</div>
+<div class="space-y-2 text-on-surface">
+<p class="font-body-md text-body-md">
+<strong class="text-primary font-medium">Evidence:</strong> Sender domain contains zero-homoglyph substitution (<code class="font-code-sm bg-surface-container-high px-1 py-0.5 rounded text-primary font-bold">&#39;0&#39;</code> instead of <code class="font-code-sm bg-surface-container-high px-1 py-0.5 rounded text-tertiary">&#39;o&#39;</code>).
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Domain created <strong>4 days ago</strong> (Registrar: NameCheap offshore proxy); DNS MX records lack valid enterprise authority and SPF soft-fails.
+                </p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">HOMOGLYPH MATCH: MICROSOFT.COM</span>
+<span class="font-code-sm text-code-sm text-primary font-semibold">Levenshtein Dist: 1</span>
+</div>
+</div>
+<!-- Card B: Phishing Language & Urgency -->
+<div class="bg-surface-container-low rounded-lg p-5 border border-outline-variant/30 hover:border-outline-variant transition-colors flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">crisis_alert</span>
+<h3 class="font-headline-sm text-headline-sm text-white font-semibold">Phishing Language &amp; Urgency</h3>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary font-bold">
+                  HIGH SEVERITY
+                </span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant/20 font-code-sm text-code-sm text-on-surface space-y-1">
+<div class="text-on-surface-variant">Detected Sentiment: <span class="text-primary font-bold">Coercion / False Authority</span></div>
+<div class="text-on-surface-variant">Urgency Index: <span class="text-primary">96.8 / 100 (Immediate Action Demand)</span></div>
+</div>
+<div class="space-y-2 text-on-surface">
+<p class="font-body-md text-body-md">
+<strong class="text-primary font-medium">Evidence:</strong> High coercive urgency detected. Punitive phrasing: <em class="text-white">&#34;Account suspended within 60 minutes unless verified&#34;</em>.
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Emotional trigger classification: <strong>Coercion / False Authority</strong> engineered to induce panic bypass of authentication safeguards.
+                </p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">PSYCHOLOGICAL VECTOR: TIME PRESSURE</span>
+<span class="font-code-sm text-code-sm text-primary font-semibold">NLP Confidence: 98.1%</span>
+</div>
+</div>
+<!-- Card C: Suspicious URLs & Redirects -->
+<div class="bg-surface-container-low rounded-lg p-5 border border-outline-variant/30 hover:border-primary/50 transition-colors flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">link_off</span>
+<h3 class="font-headline-sm text-headline-sm text-white font-semibold">Suspicious URLs &amp; Redirects</h3>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary font-bold">
+                  KNOWN THREAT
+                </span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant/20 font-code-sm text-code-sm text-on-surface space-y-1">
+<div class="text-on-surface-variant">Anchor Text: <span class="text-secondary font-medium underline">Verify Account Now</span></div>
+<div class="text-on-surface-variant truncate">Target: <span class="text-primary font-bold">https://login-microsoft-portal.auth-verify.xyz/token</span></div>
+</div>
+<div class="space-y-2 text-on-surface">
+<p class="font-body-md text-body-md">
+<strong class="text-primary font-medium">Evidence:</strong> Hidden hyperlink masked under innocuous text points to newly registered domain on suspicious TLD (<code class="font-code-sm bg-surface-container-high px-1 rounded text-primary">.xyz</code>).
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Flagged in Community Threat Database (Known phishing kit template <em>EvilProxy / O365 Harvester</em> with session hijack capabilities).
+                </p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">OPENPHISH / VIRUSTOTAL: MATCHED</span>
+<span class="font-code-sm text-code-sm text-primary font-semibold">14/72 Engine Hits</span>
+</div>
+</div>
+<!-- Card D: Attachment & Payload Risk (Clean indicator) -->
+<div class="bg-surface-container-low rounded-lg p-5 border border-outline-variant/30 hover:border-tertiary/50 transition-colors flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">verified_user</span>
+<h3 class="font-headline-sm text-headline-sm text-white font-semibold">Attachment &amp; Payload Risk</h3>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/30 text-tertiary font-bold">
+                  SAFE / CLEAN
+                </span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant/20 font-code-sm text-code-sm text-on-surface space-y-1">
+<div class="text-on-surface-variant">Payload Stream: <span class="text-tertiary font-medium">Clean .EML container</span></div>
+<div class="text-on-surface-variant">Binary Inspection: <span class="text-tertiary font-medium">Zero Macros, No Malicious Executable</span></div>
+</div>
+<div class="space-y-2 text-on-surface">
+<p class="font-body-md text-body-md">
+<strong class="text-tertiary font-medium">Evidence:</strong> No weaponized binary, encrypted ZIP, or VBA macro attachment detected. Pure credential harvesting social-engineering lure.
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Status: <strong>Clean Payload / Zero Malicious Executable</strong>. Threat model relies exclusively on deceptive link redirection.
+                </p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CLAMAV / STATIC BINARY SCAN</span>
+<span class="font-code-sm text-code-sm text-tertiary font-semibold">0 THREATS DETECTED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= STEP 4: RECOMMENDED SECURITY ACTIONS ================= -->
+<section class="bg-surface-container-low rounded-lg border border-outline-variant/30 p-6 flex flex-col gap-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-outline-variant/30 gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">security</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Step 4: Recommended Security Actions</h2>
+</div>
+<span class="font-label-caps text-label-caps px-2.5 py-1 rounded bg-surface-container text-secondary border border-secondary/30">
+            SOAR PLAYBOOK #PHISH-09
+          </span>
+</div>
+<!-- Checklist -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+<!-- Critical Item -->
+<div class="p-4 bg-surface-container rounded border-l-4 border-primary-container flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">block</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-primary-container/20 text-primary font-bold">[CRITICAL]</span>
+<span class="font-body-md text-body-md font-semibold text-white">Do NOT click embedded links or enter credentials</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Direct compromise risk. Invalidate any session tokens if previously accessed.</p>
+</div>
+</div>
+<!-- Recommended Item -->
+<div class="p-4 bg-surface-container rounded border-l-4 border-secondary flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">help_center</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-secondary/15 text-secondary font-bold">[RECOMMENDED]</span>
+<span class="font-body-md text-body-md font-semibold text-white">Verify through out-of-band communication</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Cross-reference with corporate IT helpdesk via phone or internal intranet.</p>
+</div>
+</div>
+<!-- Action Item -->
+<div class="p-4 bg-surface-container rounded border-l-4 border-outline flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant mt-0.5">forward_to_inbox</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-bold">[ACTION]</span>
+<span class="font-body-md text-body-md font-semibold text-white">Forward incident to SOC queue</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Automated dispatch target: <code class="font-code-sm text-secondary">soc-incident@corp.internal</code></p>
+</div>
+</div>
+<!-- Simulated Quarantine Action -->
+<div class="p-4 bg-surface-container rounded border-l-4 border-primary flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">mark_email_read</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-primary-container/20 text-primary font-bold">[SIMULATED ACTION]</span>
+<span class="font-body-md text-body-md font-semibold text-white">Quarantine Mailbox</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Clearly labeled: <span class="text-secondary font-medium">Simulated Sandbox Action - Not Connected to Live Mail Server</span>.
+              </p>
+</div>
+</div>
+</div>
+<!-- Trailing CTA Actions -->
+<div class="pt-4 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant font-code-sm text-code-sm">
+<span class="material-symbols-outlined text-base text-secondary">verified</span>
+<span>Security playbook state verified by SIH evaluation harness</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-DEFAULT bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-on-surface hover:text-white font-body-sm text-body-sm flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-base text-primary">domain_disabled</span>
+<span>Add Domain to Demo Blocklist</span>
+</button>
+<button class="px-4 py-2 rounded-DEFAULT bg-secondary-container hover:bg-secondary text-on-secondary font-headline-sm text-headline-sm font-semibold flex items-center gap-2 transition-colors active:scale-98">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Download Forensic PDF Report</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ================= STEP 5: ADVANCED TECHNICAL INFORMATION (ACCORDION) ================= -->
+<section class="bg-surface-container-low rounded-lg border border-outline-variant/30 overflow-hidden">
+<details class="group">
+<summary class="p-5 flex items-center justify-between cursor-pointer select-none bg-surface-container hover:bg-surface-container-high/60 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">terminal</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Step 5: Advanced Analysis &amp; Technical Evidence (Click to expand)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant">RAW RFC HEADERS &amp; TELEMETRY</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</div>
+</summary>
+<div class="p-6 border-t border-outline-variant/30 space-y-5 bg-surface-container-lowest/90">
+<!-- Authentication Result Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="p-3 bg-surface-container rounded border border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SPF VALIDATION</span>
+<div class="font-code-md text-code-md text-primary font-bold mt-1">SoftFail (IP not authorized)</div>
+</div>
+<div class="p-3 bg-surface-container rounded border border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">DKIM SIGNATURE</span>
+<div class="font-code-md text-code-md text-primary font-bold mt-1">Invalid (Body hash mismatch)</div>
+</div>
+<div class="p-3 bg-surface-container rounded border border-outline-variant/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">DMARC POLICY</span>
+<div class="font-code-md text-code-md text-primary font-bold mt-1">Reject (p=reject, disposition=quarantine)</div>
+</div>
+</div>
+<!-- Network & Hashes -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container rounded border border-outline-variant/20 space-y-1">
+<span class="font-label-caps text-label-caps text-secondary font-bold">NETWORK ORIGIN TELEMETRY</span>
+<p class="font-code-sm text-code-sm text-on-surface">Originating IP: <span class="text-primary font-bold">185.220.101.44</span></p>
+<p class="font-code-sm text-code-sm text-on-surface-variant">ASN / Provider: AS208294 (Tor Exit Relay / Bulletproof Hosting)</p>
+<p class="font-code-sm text-code-sm text-on-surface-variant">Geographic Node: Amsterdam, NL (Anonymized Routing)</p>
+</div>
+<div class="p-3 bg-surface-container rounded border border-outline-variant/20 space-y-1">
+<span class="font-label-caps text-label-caps text-secondary font-bold">CRYPTOGRAPHIC INTEGRITY &amp; TIMESTAMP</span>
+<p class="font-code-sm text-code-sm text-on-surface truncate">SHA-256: <span class="text-on-surface font-mono">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span></p>
+<p class="font-code-sm text-code-sm text-on-surface-variant">Extraction Timestamp: 2026-03-29T14:22:08.411Z (UTC)</p>
+<p class="font-code-sm text-code-sm text-on-surface-variant">Entropy Rating: 7.94 bits/byte (High obfuscation)</p>
+</div>
+</div>
+<!-- Raw Header Terminal Box -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-xs text-on-surface-variant">
+<span class="font-label-caps text-label-caps">PARSED RFC 822 HEADERS (PREVIEW)</span>
+<span class="font-code-sm text-code-sm">UTF-8 • RFC 5321 COMPLIANT</span>
+</div>
+<pre class="bg-surface-container-lowest p-4 rounded border border-outline-variant/40 font-code-sm text-code-sm text-on-surface-variant overflow-x-auto leading-relaxed">Received: from mail-relay-out.micros0ft-corp.cc (185.220.101.44)
+    by mx.destination.corp (8.14.7/8.14.7) with ESMTP id 62TET8aA029411
+    for &lt;victim-user@corp.internal&gt;; Sun, 29 Mar 2026 14:21:40 +0000
+Authentication-Results: mx.corp.internal;
+    spf=softfail (sender IP 185.220.101.44 is not designated) smtp.mailfrom=security-update@micros0ft-corp.cc;
+    dkim=fail header.d=micros0ft-corp.cc header.b=9F4aB2;
+    dmarc=fail (p=reject) header.from=micros0ft-corp.cc
+From: &#34;IT Help Desk Admin&#34; &lt;security-update@micros0ft-corp.cc&gt;
+To: &lt;victim-user@corp.internal&gt;
+Subject: URGENT: Mandatory Security Credential Verification (60 Mins Remaining)
+Date: Sun, 29 Mar 2026 14:21:38 +0000
+Message-ID: &lt;202603291421.threat-0x82@micros0ft-corp.cc&gt;
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary=&#34;----=_Part_9918_2083941&#34;
+X-Mailer: AdvancedPHPMailer v4.2 [Offshore Scripted Vector]</pre>
+</div>
+</div>
+</details>
+</section>
+<!-- ================= DEMO INTEGRITY NOTICE ================= -->
+<footer class="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></div>
+<p class="font-code-sm text-code-sm text-on-surface-variant">
+            Smart India Hackathon 2026 Evaluation Dataset • Demo Mode: Machine learning inferences run against pre-computed validation corpus. No live mailbox alterations executed.
+          </p>
+</div>
+<div class="font-label-caps text-label-caps text-secondary whitespace-nowrap">
+          SOC NODE // 0x4F88
+        </div>
+</footer>
+</main>
+</div>
+</body></html>

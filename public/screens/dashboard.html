@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Threat Intelligence | Cyber Command</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#ffb3b6",
+                        "primary-container": "#ff5168",
+                        secondary: "#4cd7f6",
+                        tertiary: "#4edea3",
+                        background: "#0e131e",
+                        surface: "#0e131e",
+                        "surface-container": "#1b202b",
+                        "surface-container-low": "#171b27",
+                        "surface-container-high": "#252a36",
+                        "on-surface": "#dee2f2",
+                        "on-surface-variant": "#e6bdbe"
+                    },
+                    fontFamily: {
+                        headline: ["Inter"],
+                        code: ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #080b12; color: #dee2f2; font-family: Inter, sans-serif; }
+        .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-size: 20px; }
+        .tactical-grid {
+            background-size: 32px 32px;
+            background-image:
+                    linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px);
+        }
+        .flow-line { stroke-dasharray: 6 6; animation: dash 2s linear infinite; }
+        @keyframes dash { to { stroke-dashoffset: -40; } }
+        @keyframes pulse { 50% { opacity: .4; transform: scale(1.08); } }
+        .ping-pulse { animation: pulse 2.5s infinite; }
+        .nav-link { transition: .2s; }
+        .nav-link:hover { background: rgba(255,255,255,.06); color: white; }
+        .nav-link.active { background: rgba(255,81,104,.15); color: #ffb3b6; border-left: 2px solid #ff5168; }
+        .card { background: #101520; border: 1px solid rgba(255,255,255,.1); }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+<div class="flex min-h-screen w-full bg-[#080B12]">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 min-h-screen p-4 flex flex-col justify-between bg-[#090E19] border-r border-white/10 flex-shrink-0">
+
+        <div class="flex flex-col gap-8">
+
+            <div class="flex items-center gap-3 px-2 py-2">
+                <div class="w-9 h-9 rounded bg-[#252a36] border border-red-400/30 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">shield</span>
+                </div>
+                <div>
+                    <div class="font-bold tracking-wider text-sm">CYBER COMMAND</div>
+                    <div class="font-code text-[9px] text-secondary tracking-widest">EMAIL THREAT INTELLIGENCE</div>
+                </div>
+            </div>
+
+            <nav class="flex flex-col gap-2" aria-label="Main Navigation">
+
+                <a href="dashboard.html" class="nav-link active flex items-center gap-3 px-3 py-3 rounded text-sm">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+
+                <a href="deep-analysis.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded text-sm text-gray-400">
+                    <span class="material-symbols-outlined">mark_email_unread</span>
+                    Email Analysis
+                </a>
+
+                <a href="cyber-command.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded text-sm text-gray-400">
+                    <span class="material-symbols-outlined">history</span>
+                    Threat History
+                </a>
+
+                <a href="operations-center.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded text-sm text-gray-400">
+                    <span class="material-symbols-outlined">assessment</span>
+                    Reports
+                </a>
+
+                <a href="settings.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded text-sm text-gray-400">
+                    <span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="pt-4 border-t border-white/10">
+            <a href="https://email-threat-intelligence-backend.onrender.com/health"
+               target="_blank"
+               class="nav-link flex items-center gap-3 px-3 py-2 text-gray-400 text-sm rounded">
+                <span class="material-symbols-outlined">menu_book</span>
+                API & Documentation
+            </a>
+
+            <div class="mt-4 p-3 rounded bg-[#171b27] border border-white/5">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold">DEMO ENVIRONMENT</span>
+                    <span class="text-[10px] text-secondary">SIH-2026</span>
+                </div>
+                <div class="text-[10px] text-gray-500 mt-2">Email threat monitoring active</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+        <header class="flex flex-wrap justify-between items-center gap-4 px-6 py-4 bg-[#171b27] border-b border-white/10">
+
+            <div class="flex items-center gap-4">
+                <div class="font-bold tracking-wide">EMAIL THREAT INTELLIGENCE</div>
+                <input id="searchInput" type="text" placeholder="Search email or domain..."
+                       class="hidden md:block bg-[#080B12] border border-white/10 rounded px-3 py-2 text-xs w-64 outline-none focus:border-secondary">
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span id="connectionStatus" class="text-xs text-yellow-400">CONNECTING...</span>
+                <button onclick="loadDashboard()" class="px-3 py-2 bg-[#252a36] border border-white/10 rounded text-xs hover:border-secondary">
+                    <span class="material-symbols-outlined align-middle text-sm">refresh</span>
+                    Refresh
+                </button>
+                <a href="deep-analysis.html" class="flex items-center gap-2 px-4 py-2 bg-[#ff5168] text-white rounded text-xs font-semibold">
+                    <span class="material-symbols-outlined text-sm">add</span>
+                    Analyze New Email
+                </a>
+                <div class="w-9 h-9 rounded bg-[#252a36] border border-white/10 flex items-center justify-center text-primary font-code text-xs">IC-1</div>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6 space-y-6 tactical-grid overflow-y-auto">
+
+            <!-- PAGE HEADING -->
+            <section class="flex flex-wrap justify-between items-center gap-4 pb-4 border-b border-white/10">
+                <div>
+                    <div class="text-xs text-gray-500 font-code mb-2">OPERATIONS / EMAIL SECURITY / OVERVIEW DASHBOARD</div>
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Cyber Threat Operations Center</h1>
+                    <p class="text-xs text-gray-500 mt-2">Live email threat intelligence monitoring</p>
+                </div>
+                <div class="text-xs font-code text-secondary border border-secondary/30 px-3 py-2 rounded">
+                    LIVE DATABASE CONNECTED
+                </div>
+            </section>
+
+            <!-- KPI CARDS -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+                <div class="card rounded p-5 hover:border-secondary/50 transition">
+                    <div class="flex justify-between text-xs text-gray-400">
+                        TOTAL EMAILS ANALYZED
+                        <span class="material-symbols-outlined text-secondary">inbox</span>
+                    </div>
+                    <div id="totalEmails" class="text-3xl font-bold font-code mt-4">--</div>
+                    <p class="text-xs text-gray-500 mt-2">Emails stored in database</p>
+                </div>
+
+                <div class="card rounded p-5 hover:border-red-400/50 transition">
+                    <div class="flex justify-between text-xs text-gray-400">
+                        THREATS DETECTED
+                        <span class="material-symbols-outlined text-primary">warning</span>
+                    </div>
+                    <div id="dangerousCount" class="text-3xl font-bold text-primary font-code mt-4">--</div>
+                    <p class="text-xs text-gray-500 mt-2">Dangerous emails detected</p>
+                </div>
+
+                <div class="card rounded p-5 hover:border-secondary/50 transition">
+                    <div class="flex justify-between text-xs text-gray-400">
+                        SUSPICIOUS EMAILS
+                        <span class="material-symbols-outlined text-secondary">gavel</span>
+                    </div>
+                    <div id="suspiciousCount" class="text-3xl font-bold text-secondary font-code mt-4">--</div>
+                    <p class="text-xs text-gray-500 mt-2">Emails requiring review</p>
+                </div>
+
+                <div class="card rounded p-5 hover:border-green-400/50 transition">
+                    <div class="flex justify-between text-xs text-gray-400">
+                        SAFE EMAILS
+                        <span class="material-symbols-outlined text-tertiary">verified_user</span>
+                    </div>
+                    <div id="safeCount" class="text-3xl font-bold text-tertiary font-code mt-4">--</div>
+                    <p class="text-xs text-gray-500 mt-2">Emails classified as safe</p>
+                </div>
+
+            </section>
+
+            <!-- CHARTS -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+                <div class="card rounded p-5">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                        <h2 class="font-semibold">Email Threat Overview</h2>
+                        <span class="text-xs text-gray-500 font-code">DATABASE COUNTS</span>
+                    </div>
+
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <div class="flex justify-between text-xs mb-2">
+                                <span>Dangerous</span>
+                                <span id="dangerousBarValue">0</span>
+                            </div>
+                            <div class="h-2 rounded bg-[#252a36] overflow-hidden">
+                                <div id="dangerousBar" class="h-full bg-[#ff5168] w-0 transition-all duration-700"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-2">
+                                <span>Suspicious</span>
+                                <span id="suspiciousBarValue">0</span>
+                            </div>
+                            <div class="h-2 rounded bg-[#252a36] overflow-hidden">
+                                <div id="suspiciousBar" class="h-full bg-[#4cd7f6] w-0 transition-all duration-700"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-2">
+                                <span>Safe</span>
+                                <span id="safeBarValue">0</span>
+                            </div>
+                            <div class="h-2 rounded bg-[#252a36] overflow-hidden">
+                                <div id="safeBar" class="h-full bg-[#4edea3] w-0 transition-all duration-700"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card rounded p-5">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                        <h2 class="font-semibold">Threat Classification</h2>
+                        <span class="text-xs text-gray-500 font-code">LIVE DATA</span>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-8 py-8">
+                        <div class="relative w-36 h-36">
+                            <svg viewBox="0 0 42 42" class="w-full h-full -rotate-90">
+                                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#252a36" stroke-width="5"/>
+                                <circle id="dangerousCircle" cx="21" cy="21" r="15.9" fill="none" stroke="#ff5168" stroke-width="5" stroke-dasharray="0 100"/>
+                                <circle id="suspiciousCircle" cx="21" cy="21" r="15.9" fill="none" stroke="#4cd7f6" stroke-width="5" stroke-dasharray="0 100"/>
+                                <circle id="safeCircle" cx="21" cy="21" r="15.9" fill="none" stroke="#4edea3" stroke-width="5" stroke-dasharray="0 100"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col justify-center items-center">
+                                <span id="chartTotal" class="font-code font-bold text-xl">0</span>
+                                <span class="text-[9px] text-gray-500">EMAILS</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#ff5168]"></span>
+                                Dangerous
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#4cd7f6]"></span>
+                                Suspicious
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#4edea3]"></span>
+                                Safe
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RECENT EMAIL TABLE -->
+            <section class="card rounded p-5">
+
+                <div class="flex flex-wrap justify-between items-center gap-3 border-b border-white/10 pb-4 mb-4">
+                    <div>
+                        <h2 class="font-semibold">Recent Email Analyses</h2>
+                        <p class="text-xs text-gray-500 mt-1">Records retrieved from Supabase</p>
+                    </div>
+
+                    <input id="tableSearch" type="text" placeholder="Filter emails..."
+                           class="bg-[#090e19] border border-white/10 rounded px-3 py-2 text-xs outline-none focus:border-secondary">
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="text-gray-500 border-b border-white/10">
+                        <tr>
+                            <th class="p-3">SENDER</th>
+                            <th class="p-3">SUBJECT</th>
+                            <th class="p-3">RISK</th>
+                            <th class="p-3">DATE</th>
+                            <th class="p-3">SCORE</th>
+                        </tr>
+                        </thead>
+                        <tbody id="emailTable" class="divide-y divide-white/5">
+                        <tr><td colspan="5" class="p-5 text-center text-gray-500">Loading email records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="tableMessage" class="text-xs text-gray-500 mt-4"></div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="border-t border-white/10 pt-4 flex flex-wrap justify-between gap-3 text-[10px] text-gray-500 font-code">
+                <span>EMAIL THREAT INTELLIGENCE / SIH-2026</span>
+                <span id="lastUpdated">Waiting for database...</span>
+            </footer>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    const API_BASE = "https://email-threat-intelligence-backend-1.onrender.com";
+
+    let allEmails = [];
+
+    async function loadDashboard() {
+        const status = document.getElementById("connectionStatus");
+        status.textContent = "CONNECTING...";
+        status.className = "text-xs text-yellow-400";
+
+        try {
+            const [statsResponse, emailsResponse] = await Promise.all([
+                fetch(`${API_BASE}/api/dashboard/stats`),
+                fetch(`${API_BASE}/api/dashboard/emails-full`)
+            ]);
+
+            if (!statsResponse.ok || !emailsResponse.ok) {
+                throw new Error("Backend returned an error");
+            }
+
+            const stats = await statsResponse.json();
+            allEmails = await emailsResponse.json();
+
+            document.getElementById("totalEmails").textContent = stats.total_emails ?? 0;
+            document.getElementById("dangerousCount").textContent = stats.dangerous_count ?? 0;
+            document.getElementById("suspiciousCount").textContent = stats.suspicious_count ?? 0;
+            document.getElementById("safeCount").textContent = stats.safe_count ?? 0;
+
+            updateCharts(stats);
+            renderEmails(allEmails);
+
+            status.textContent = "● BACKEND CONNECTED";
+            status.className = "text-xs text-green-400";
+            document.getElementById("lastUpdated").textContent =
+                "LAST UPDATED: " + new Date().toLocaleTimeString();
+
+        } catch (error) {
+            console.error("Dashboard loading error:", error);
+            status.textContent = "● CONNECTION FAILED";
+            status.className = "text-xs text-red-400";
+
+            document.getElementById("emailTable").innerHTML =
+                `<tr><td colspan="5" class="p-5 text-center text-red-400">
+      Could not load database records. Check backend connection.
+      </td></tr>`;
+        }
+    }
+
+    function updateCharts(stats) {
+        const dangerous = Number(stats.dangerous_count || 0);
+        const suspicious = Number(stats.suspicious_count || 0);
+        const safe = Number(stats.safe_count || 0);
+        const total = dangerous + suspicious + safe;
+
+        document.getElementById("chartTotal").textContent = total;
+
+        const values = [
+            { id: "dangerous", value: dangerous },
+            { id: "suspicious", value: suspicious },
+            { id: "safe", value: safe }
+        ];
+
+        values.forEach(item => {
+            const percent = total ? item.value / total * 100 : 0;
+            document.getElementById(item.id + "Bar").style.width = percent + "%";
+            document.getElementById(item.id + "BarValue").textContent = item.value;
+        });
+
+        let offset = 0;
+        [
+            ["dangerousCircle", dangerous],
+            ["suspiciousCircle", suspicious],
+            ["safeCircle", safe]
+        ].forEach(([id, value]) => {
+            const percent = total ? value / total * 100 : 0;
+            const circle = document.getElementById(id);
+            circle.setAttribute("stroke-dasharray", `${percent} ${100-percent}`);
+            circle.setAttribute("stroke-dashoffset", -offset);
+            offset += percent;
+        });
+    }
+
+    function renderEmails(emails) {
+        const tbody = document.getElementById("emailTable");
+
+        if (!Array.isArray(emails) || emails.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="p-5 text-center text-gray-500">No email records found.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = emails.map(email => {
+            const label = (email.threat?.label || "unknown").toLowerCase();
+            const score = email.threat?.score ?? "N/A";
+            const date = email.received_at ? new Date(email.received_at).toLocaleString() : "N/A";
+
+            let badgeClass = "text-gray-400 border-gray-500/30";
+            if (label === "dangerous") badgeClass = "text-primary border-red-400/30";
+            if (label === "suspicious") badgeClass = "text-secondary border-cyan-400/30";
+            if (label === "safe") badgeClass = "text-tertiary border-green-400/30";
+
+            return `
+      <tr class="hover:bg-white/5 transition">
+        <td class="p-3 text-gray-300">${escapeHTML(email.sender_email || "")}</td>
+        <td class="p-3 text-gray-200">${escapeHTML(email.subject || "")}</td>
+        <td class="p-3">
+          <span class="border rounded px-2 py-1 ${badgeClass}">${escapeHTML(label.toUpperCase())}</span>
+        </td>
+        <td class="p-3 text-gray-400 whitespace-nowrap">${escapeHTML(date)}</td>
+        <td class="p-3 font-code">${escapeHTML(String(score))}</td>
+      </tr>`;
+        }).join("");
+
+        document.getElementById("tableMessage").textContent =
+            `${emails.length} records retrieved from database.`;
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    document.getElementById("tableSearch").addEventListener("input", event => {
+        const term = event.target.value.toLowerCase();
+        const filtered = allEmails.filter(email =>
+            (email.sender_email || "").toLowerCase().includes(term) ||
+            (email.subject || "").toLowerCase().includes(term)
+        );
+        renderEmails(filtered);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", event => {
+        document.getElementById("tableSearch").value = event.target.value;
+        document.getElementById("tableSearch").dispatchEvent(new Event("input"));
+    });
+
+    loadDashboard();
+    setInterval(loadDashboard, 30000);
+</script>
+
+</body>
+</html>
